@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Physics
 {
     /// <summary>
-    /// обнуление вертикальных импульсов при ударе о потолок
+    /// обнуление вертикальных импульсов вверх при касании потолка
     /// </summary>
     public class PlayerHittingCeiling : MonoBehaviour
     {
@@ -11,7 +11,7 @@ namespace Physics
         {
             if (PlayerPhysics.Instance.IsCeiling())
             {
-                PlayerForces.Instance.ZeroImpulses();
+                PlayerForces.Instance.LimitByUpperVerticalImpulses(0);
             }
         }
     }

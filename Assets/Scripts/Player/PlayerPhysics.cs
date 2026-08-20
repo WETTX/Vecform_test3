@@ -1,5 +1,6 @@
 using System;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,14 +15,15 @@ namespace Physics
         [SerializeField] private float _gravityScale;
         [SerializeField] private float _gravityAccelerationMultiplier = 1f;
 
-        [Header("Rays")] /// <see cref="IsGrounded"/> и <see cref="IsCeiling"/>
+        [Header("Rays")] // IsGrounded и IsCeiling
         [SerializeField] private float _offsetFromCollider = 0.01f;
         [SerializeField] private float _raysLength = 0.005f;
         [SerializeField] private bool _debug = true; // показывать ли то что нужно в дебаге
 
+        public bool zeroGravity;
 
         private float _currentGravity;
-        private float _currentAcceleration => (_gravityScale * Time.fixedDeltaTime - PlayerForces.Instance.force.y) * _gravityAccelerationMultiplier; // зависит от вертикального воздействия
+        private float _currentAcceleration => (_gravityScale * Time.fixedDeltaTime - PlayerForces.Instance.Force.y) * _gravityAccelerationMultiplier; // зависит от вертикального воздействия
 
         private BoxCollider2D col;
         private Rigidbody2D rb;
@@ -138,7 +140,11 @@ namespace Physics
         private void UpdatePhysics() // скорость игрока и гравитация
         {
             // гравитация
-            if (IsFalling)
+            if (zeroGravity)
+            {
+                _currentGravity = 0;
+            }
+            else if (IsFalling)
             {
                 _currentGravity += _currentAcceleration;
             }
@@ -149,8 +155,20 @@ namespace Physics
 
             PlayerForces.Instance.ApplyForce(_currentGravity * Vector2.down, FMode.GravityForce);
 
+            // Debug.Log(PlayerForces.Instance.totalForce);
+
             // применение сил
             rb.linearVelocity = PlayerForces.Instance.totalForce * 10; // * 10 чтобы не вводить большие числа
+
+            // if (Mathf.Abs(rb.linearVelocityX) < 0.01f)
+            // {
+            //     rb.linearVelocityX = 0;
+            // }
+
+            // if (Mathf.Abs(rb.linearVelocityY) < 0.01f)
+            // {
+            //     rb.linearVelocityY = 0;
+            // }
 
             // затухание
             PlayerForces.Instance.DecayImpulses();

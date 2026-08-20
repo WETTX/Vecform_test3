@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 namespace Physics
@@ -15,6 +14,12 @@ namespace Physics
         JumpImpulse
     }
 
+    public enum ImpFMode // FMode но только импульсы
+    {
+        Impulse,
+        JumpImpulse
+    }
+
     /// <summary>
     /// хранит силы и их методы
     /// </summary>
@@ -22,22 +27,31 @@ namespace Physics
     {
         public static PlayerForces Instance { get; private set; }
 
-        [SerializeField] private float _impulseDecayVelocity = 0.5f;
-        [SerializeField] private float _jumpDecayVelocity = 0.5f;
-        [SerializeField] private float _fastJumpDecayVelocity = 0.8f;
-        [Space(5)]
-        private bool _debug = true;
+        [SerializeField]
+        [Tooltip("чем БОЛЬШЕ, тем МЕДЛЕННЕЕ угасание")][Range(0.01f, 0.99f)] private float _impulseDecayMultiplier = 0.5f;
+        [SerializeField]
+        [Tooltip("чем БОЛЬШЕ, тем МЕДЛЕННЕЕ угасание")][Range(0.01f, 0.99f)] private float _jumpDecayMultiplier = 0.5f;
+        [SerializeField]
+        [Tooltip("чем БОЛЬШЕ, тем МЕДЛЕННЕЕ угасание")][Range(0.01f, 0.99f)] private float _fastJumpDecayMultiplier = 0.8f;
+        [SerializeField] private bool _debug = true;
 
-        public Vector2 force { get; private set; } // силы всегда хранятся именно в виде когда УЖЕ УМНОЖЕНО на Time.fixedDeltaTime; public для физики
+        private Vector2 _force; // силы всегда хранятся именно в виде когда УЖЕ УМНОЖЕНО на Time.fixedDeltaTime
         private Vector2 _gravityForce; // силы всегда хранятся именно в виде когда УЖЕ УМНОЖЕНО на Time.fixedDeltaTime
         private Vector2 _impulse;
-        public Vector2 jumpImpulse { get; private set; } // public для проверки в PlayerComfortJump
+        private Vector2 _jumpImpulse;
 
-        public Vector2 totalForce => force + _gravityForce + _impulse + jumpImpulse;
+        public Vector2 totalForce => _force + _gravityForce + _impulse + _jumpImpulse;
+        public Vector2 Force => _force; // для физики
+        public Vector2 JumpImpulse => _jumpImpulse; // для проверки в PlayerComfortJump
 
         private void Awake()
         {
             Instance = this;
+        }
+
+        private void FixedUpdate()
+        {
+            UpdateDebug();
         }
 
         public void ApplyForce(Vector2 apliedForce, FMode fMode) // увеличивает силу или импульс
@@ -45,7 +59,7 @@ namespace Physics
             switch (fMode)
             {
                 case FMode.Force:
-                    force += apliedForce * Time.fixedDeltaTime;
+                    _force += apliedForce * Time.fixedDeltaTime;
                     break;
 
                 case FMode.GravityForce:
@@ -57,42 +71,54 @@ namespace Physics
                     break;
 
                 case FMode.JumpImpulse:
-                    jumpImpulse += apliedForce;
+                    _jumpImpulse += apliedForce;
                     break;
             }
         }
 
         public void MultiplyJumpImpulse(float multiplyer) // умножает импульс прыжка
         {
-            jumpImpulse *= multiplyer;
+            _jumpImpulse *= multiplyer;
         }
 
         public void ZeroForces() // обнуляет силы и силу гравитации
         {
-            force = Vector2.zero;
+            _force = Vector2.zero;
             _gravityForce = Vector2.zero;
         }
 
-        public void ZeroImpulses() // обнуляет импульсы и импульс прыжка
+        public void ZeroVerticalImpulses() // обнуляет импульсы и импульс прыжка по вертикали
         {
             _impulse = Vector2.zero;
-            jumpImpulse = Vector2.zero;
+            _jumpImpulse = Vector2.zero;
+        }
+
+        public void LimitByUpperVerticalImpulses(float limit) // делает импульс и прыжок по вертикали НЕ БОЛЬШЕ ЛИМИТА
+        {
+            _impulse.y = MathF.Min(_impulse.y, limit);
+            _jumpImpulse.y = MathF.Min(_jumpImpulse.y, limit);
+        }
+
+        public void LimitByLowerVerticalImpulses(float limit) // делает импульс и прыжок по вертикали НЕ МЕНЬШЕ ЛИМИТА
+        {
+            _impulse.y = MathF.Max(_impulse.y, limit);
+            _jumpImpulse.y = MathF.Max(_jumpImpulse.y, limit);
         }
 
 
         public void DecayImpulses() // затухание импульсов и прыжка
         {
             // затухание обычных импульсов
-            _impulse = Vector2.Lerp(_impulse, Vector2.zero, _impulseDecayVelocity);
+            _impulse *= _impulseDecayMultiplier;
 
             // затухание импульса прыжка
             if (!PlayerPhysics.Instance.IsFalling)
             {
-                jumpImpulse = Vector2.Lerp(jumpImpulse, Vector2.zero, _jumpDecayVelocity);
+                _jumpImpulse *= _jumpDecayMultiplier;
             }
             else
             {
-                jumpImpulse = Vector2.Lerp(jumpImpulse, Vector2.zero, _fastJumpDecayVelocity);
+                _jumpImpulse *= _fastJumpDecayMultiplier;
             }
         }
 
