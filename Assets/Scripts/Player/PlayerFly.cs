@@ -22,13 +22,13 @@ namespace Movement
         {
             if (context.started)
             {
-                PlayerPhysics.Instance.zeroGravity = true;
+                PlayerPhysicsGravity.Instance.zeroGravity = true;
 
-                PlayerForces.Instance.ZeroVerticalImpulses();
+                PlayerPhysicsForces.Instance.ZeroVerticalImpulses();
             }
             else if (context.canceled)
             {
-                PlayerPhysics.Instance.zeroGravity = false;
+                PlayerPhysicsGravity.Instance.zeroGravity = false;
             }
         }
     }

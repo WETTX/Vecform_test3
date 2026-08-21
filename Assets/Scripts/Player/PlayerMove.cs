@@ -15,6 +15,7 @@ namespace Movement
         [SerializeField] private float _moveSpeed = 33;
         [SerializeField] private float _jumpScale = 20;
         [SerializeField] private float _canceledJumpMultiplier = 0.3f; // какая часть импульса прыжка остается при досрочном отпускании кнопки прыжка
+        [SerializeField] private bool _debug;
 
         private void Awake()
         {
@@ -45,26 +46,31 @@ namespace Movement
 
         public void StartJump()
         {
-            PlayerForces.Instance.ApplyForce(_jumpScale * Vector2.up, FMode.JumpImpulse);
+            PlayerPhysicsForces.Instance.ApplyForce(_jumpScale * Vector2.up, FMode.JumpImpulse);
 
-            PlayerComfortJump.Instance.ZeroTimeCounters();
+            if (_debug)
+            {
+                Debug.Log($"coyote: {PlayerComfortJump.Instance._coyoteTimeCounter}");
+            }
+
+            PlayerComfortJump.Instance.ZeroTimeCounters(); // чтобы обнулить буфер
         }
 
         private void CancelJump(InputAction.CallbackContext context)
         {
-            if (!PlayerPhysics.Instance.IsFalling)
+            if (!PlayerPhysicsGravity.Instance.IsFalling)
             {
-                PlayerForces.Instance.MultiplyJumpImpulse(_canceledJumpMultiplier);
+                PlayerPhysicsForces.Instance.MultiplyJumpImpulse(_canceledJumpMultiplier);
             }
 
-            PlayerComfortJump.Instance.ZeroTimeCounters();
+            PlayerComfortJump.Instance.ZeroTimeCounters(); // чтобы не было дабл-прыжка из-за койота и не было ненужного прыжка из-за буфера
         }
 
         private void MoveHandle() // передвижение (не прыжок)
         {
             Vector2 moveVector = PlayerInput.Instance.inp.Player.Move.ReadValue<Vector2>();
 
-            PlayerForces.Instance.ApplyForce(moveVector * _moveSpeed, FMode.Force);
+            PlayerPhysicsForces.Instance.ApplyForce(moveVector * _moveSpeed, FMode.Force);
         }
     }
 }

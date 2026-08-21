@@ -30,7 +30,7 @@ namespace Movement
         {
             if (context.started)
             {
-                PlayerForces.Instance.ApplyForce(DashScale * Vector2.up, FMode.Impulse);
+                PlayerPhysicsForces.Instance.ApplyForce(DashScale * Vector2.up, FMode.Impulse);
             }
         }
 
@@ -38,7 +38,7 @@ namespace Movement
         {
             if (context.started)
             {
-                PlayerForces.Instance.ApplyForce(DashScale * Vector2.down, FMode.Impulse);
+                PlayerPhysicsForces.Instance.ApplyForce(DashScale * Vector2.down, FMode.Impulse);
             }
         }
     }

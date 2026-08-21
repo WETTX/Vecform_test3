@@ -459,16 +459,16 @@
 -analyzer:"C:/Program Files/Unity/Hub/Editor/6000.3.11f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.SourceGenerators.dll"
 -analyzer:"C:/Program Files/Unity/Hub/Editor/6000.3.11f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll"
 "Assets/InputSystem.cs"
+"Assets/Scripts/Player/Physics/PlayerPhysicsCeiling.cs"
+"Assets/Scripts/Player/Physics/PlayerPhysicsForces.cs"
+"Assets/Scripts/Player/Physics/PlayerPhysicsGravity.cs"
+"Assets/Scripts/Player/Physics/PlayerPhysicsGround.cs"
 "Assets/Scripts/Player/PlayerComfortJump.cs"
 "Assets/Scripts/Player/PlayerDashes.cs"
 "Assets/Scripts/Player/PlayerDebug.cs"
 "Assets/Scripts/Player/PlayerFly.cs"
-"Assets/Scripts/Player/PlayerForces.cs"
-"Assets/Scripts/Player/PlayerHittingCeiling.cs"
-"Assets/Scripts/Player/PlayerHittingFloors.cs"
 "Assets/Scripts/Player/PlayerInput.cs"
 "Assets/Scripts/Player/PlayerMove.cs"
-"Assets/Scripts/Player/PlayerPhysics.cs"
 -langversion:9.0
 /deterministic
 /optimize+

@@ -21,11 +21,11 @@ namespace Physics
     }
 
     /// <summary>
-    /// хранит силы и их методы
+    /// хранит силы и их методы, применяет силы
     /// </summary>
-    public class PlayerForces : MonoBehaviour
+    public class PlayerPhysicsForces : MonoBehaviour
     {
-        public static PlayerForces Instance { get; private set; }
+        public static PlayerPhysicsForces Instance { get; private set; }
 
         [SerializeField]
         [Tooltip("чем БОЛЬШЕ, тем МЕДЛЕННЕЕ угасание")][Range(0.01f, 0.99f)] private float _impulseDecayMultiplier = 0.5f;
@@ -40,6 +40,8 @@ namespace Physics
         private Vector2 _impulse;
         private Vector2 _jumpImpulse;
 
+        private Rigidbody2D rb;
+
         public Vector2 totalForce => _force + _gravityForce + _impulse + _jumpImpulse;
         public Vector2 Force => _force; // для физики
         public Vector2 JumpImpulse => _jumpImpulse; // для проверки в PlayerComfortJump
@@ -47,10 +49,14 @@ namespace Physics
         private void Awake()
         {
             Instance = this;
+
+            rb = GetComponent<Rigidbody2D>();
         }
 
         private void FixedUpdate()
         {
+            UpdatePhysics();
+
             UpdateDebug();
         }
 
@@ -81,12 +87,6 @@ namespace Physics
             _jumpImpulse *= multiplyer;
         }
 
-        public void ZeroForces() // обнуляет силы и силу гравитации
-        {
-            _force = Vector2.zero;
-            _gravityForce = Vector2.zero;
-        }
-
         public void ZeroVerticalImpulses() // обнуляет импульсы и импульс прыжка по вертикали
         {
             _impulse = Vector2.zero;
@@ -105,14 +105,25 @@ namespace Physics
             _jumpImpulse.y = MathF.Max(_jumpImpulse.y, limit);
         }
 
+        private void UpdatePhysics()
+        {
+            // применение сил
+            rb.linearVelocity = totalForce * 10; // * 10 чтобы не вводить большие числа
 
-        public void DecayImpulses() // затухание импульсов и прыжка
+            // затухание
+            DecayImpulses();
+
+            // обнуление чтобы не накапливалось
+            ZeroForces();
+        }
+
+        private void DecayImpulses() // затухание импульсов и прыжка
         {
             // затухание обычных импульсов
             _impulse *= _impulseDecayMultiplier;
 
             // затухание импульса прыжка
-            if (!PlayerPhysics.Instance.IsFalling)
+            if (!PlayerPhysicsGravity.Instance.IsFalling)
             {
                 _jumpImpulse *= _jumpDecayMultiplier;
             }
@@ -120,6 +131,12 @@ namespace Physics
             {
                 _jumpImpulse *= _fastJumpDecayMultiplier;
             }
+        }
+
+        private void ZeroForces() // обнуляет силы и силу гравитации
+        {
+            _force = Vector2.zero;
+            _gravityForce = Vector2.zero;
         }
 
         private void UpdateDebug()

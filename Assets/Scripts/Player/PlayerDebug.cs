@@ -33,14 +33,14 @@ public class PlayerDebug : MonoBehaviour
 
     private void OnKaboom(InputAction.CallbackContext context)
     {
-        PlayerForces.Instance.ApplyForce(_kaboomScale * _allKaboomsVector.normalized, FMode.Impulse);
+        PlayerPhysicsForces.Instance.ApplyForce(_kaboomScale * _allKaboomsVector.normalized, FMode.Impulse);
     }
 
     private void UpdateWind()
     {
         if (_wind)
         {
-            PlayerForces.Instance.ApplyForce(_windScale * _windVector.normalized, FMode.Force);
+            PlayerPhysicsForces.Instance.ApplyForce(_windScale * _windVector.normalized, FMode.Force);
         }
     }
 

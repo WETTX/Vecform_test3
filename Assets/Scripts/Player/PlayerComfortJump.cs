@@ -12,11 +12,11 @@ public class PlayerComfortJump : MonoBehaviour
     [SerializeField] private float _bufferTime = 0.08f;
     [SerializeField] private float _coyoteTime = 0.09f;
 
-    private float _bufferTimeCounter;
+    public float _bufferTimeCounter;
     public float _coyoteTimeCounter;
 
     public bool IsMustJump => _bufferTimeCounter > 0; // хочет ли прыгнуть
-    public bool IsCanJump => (_coyoteTimeCounter > 0 || PlayerPhysics.Instance.IsGrounded()) && PlayerForces.Instance.JumpImpulse == Vector2.zero; // может ли прыгнуть; последнее условие чтобы не было дабл-прыжка
+    public bool IsCanJump => _coyoteTimeCounter > 0 || PlayerPhysicsGround.Instance.isGrounded; // может ли прыгнуть; последнее условие чтобы не было дабл-прыжка
 
     private void Awake()
     {
@@ -66,7 +66,7 @@ public class PlayerComfortJump : MonoBehaviour
 
     private void UpdateCoyoteTimeCounter() // обновляет таймер койота
     {
-        if (PlayerPhysics.Instance.IsGrounded())
+        if (PlayerPhysicsGround.Instance.isGrounded)
         {
             _coyoteTimeCounter = _coyoteTime;
         }
