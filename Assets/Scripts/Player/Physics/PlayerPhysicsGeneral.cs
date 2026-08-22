@@ -24,7 +24,7 @@ namespace Physics
 
         private void FixedUpdate()
         {
-            UpdateVelocity();
+            // UpdateVelocity();
         }
 
         private void UpdateVelocity()
