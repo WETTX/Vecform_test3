@@ -461,6 +461,7 @@
 "Assets/InputSystem.cs"
 "Assets/Scripts/Player/Physics/PlayerPhysicsCeiling.cs"
 "Assets/Scripts/Player/Physics/PlayerPhysicsForces.cs"
+"Assets/Scripts/Player/Physics/PlayerPhysicsGeneral.cs"
 "Assets/Scripts/Player/Physics/PlayerPhysicsGravity.cs"
 "Assets/Scripts/Player/Physics/PlayerPhysicsGround.cs"
 "Assets/Scripts/Player/PlayerComfortJump.cs"

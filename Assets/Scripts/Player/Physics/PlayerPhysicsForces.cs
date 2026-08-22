@@ -110,6 +110,11 @@ namespace Physics
             // применение сил
             rb.linearVelocity = totalForce * 10; // * 10 чтобы не вводить большие числа
 
+            if (_debug)
+            {
+                Debug.Log(totalForce);
+            }
+
             // затухание
             DecayImpulses();
 
@@ -123,7 +128,7 @@ namespace Physics
             _impulse *= _impulseDecayMultiplier;
 
             // затухание импульса прыжка
-            if (!PlayerPhysicsGravity.Instance.IsFalling)
+            if (PlayerPhysicsGeneral.Instance.IsFalling)
             {
                 _jumpImpulse *= _jumpDecayMultiplier;
             }

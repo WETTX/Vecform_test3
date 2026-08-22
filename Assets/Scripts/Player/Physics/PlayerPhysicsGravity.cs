@@ -25,8 +25,6 @@ namespace Physics
         private float _currentAcceleration => (_gravityScale * Time.fixedDeltaTime - PlayerPhysicsForces.Instance.Force.y) * _gravityAccelerationMultiplier; // зависит от вертикального воздействия
         private Rigidbody2D rb;
 
-        public bool IsFalling => rb.linearVelocityY < -0.1f;
-
         private void Awake()
         {
             Instance = this;
@@ -47,6 +45,8 @@ namespace Physics
             {
                 Debug.Log($"current acc {_currentAcceleration}");
                 Debug.Log($"current gravity: {_currentGravity}");
+                // Debug.Log($"fall: {IsFalling}");
+                Debug.Log($"vel: {rb.linearVelocityY}");
             }
         }
 
@@ -57,7 +57,7 @@ namespace Physics
             {
                 _currentGravity = 0;
             }
-            else if (IsFalling)
+            else if (PlayerPhysicsGeneral.Instance.IsFalling)
             {
                 _currentGravity += _currentAcceleration;
             }

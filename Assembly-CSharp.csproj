@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\Player\PlayerDebug.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerMove.cs" />
     <Compile Include="Assets\Scripts\Player\Physics\PlayerPhysicsCeiling.cs" />
+    <Compile Include="Assets\Scripts\Player\Physics\PlayerPhysicsGeneral.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerFly.cs" />
     <Compile Include="Assets\InputSystem.cs" />
     <Compile Include="Assets\Scripts\Player\Physics\PlayerPhysicsGround.cs" />

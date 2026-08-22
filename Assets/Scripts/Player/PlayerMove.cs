@@ -58,7 +58,7 @@ namespace Movement
 
         private void CancelJump(InputAction.CallbackContext context)
         {
-            if (!PlayerPhysicsGravity.Instance.IsFalling)
+            if (!PlayerPhysicsGeneral.Instance.IsFalling)
             {
                 PlayerPhysicsForces.Instance.MultiplyJumpImpulse(_canceledJumpMultiplier);
             }
