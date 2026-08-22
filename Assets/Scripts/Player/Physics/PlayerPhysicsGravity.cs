@@ -7,7 +7,7 @@ using UnityEngine.Events;
 namespace Physics
 {
     /// <summary>
-    /// физика гравитации и падения
+    /// физика гравитации
     /// </summary>
     public class PlayerPhysicsGravity : MonoBehaviour
     {
@@ -22,7 +22,7 @@ namespace Physics
         public bool zeroGravity;
 
         private float _currentGravity;
-        private float _currentAcceleration => (_gravityScale * Time.fixedDeltaTime - PlayerPhysicsForces.Instance.Force.y) * _gravityAccelerationMultiplier; // зависит от вертикального воздействия
+        private float _currentAcceleration => Mathf.Max(0, (_gravityScale * Time.fixedDeltaTime - PlayerPhysicsForces.Instance.Force.y) * _gravityAccelerationMultiplier); // зависит от вертикального воздействия
         private Rigidbody2D rb;
 
         private void Awake()

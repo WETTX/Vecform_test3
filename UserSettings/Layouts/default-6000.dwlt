@@ -354,7 +354,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 56}
   m_MaxSize: {x: 24288, y: 8096}
   vertical: 0
-  controlID: 148
+  controlID: 80
   draggingID: 0
 --- !u!114 &15
 MonoBehaviour:
@@ -1534,8 +1534,6 @@ MonoBehaviour:
         m_Data: 41886
       m_ExpandedIDs:
       - m_Data: -1316
-      - m_Data: 41886
-      - m_Data: 41934
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1610,7 +1608,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Materials
+    - Assets/Scripts/Player/Physics
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1620,7 +1618,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Materials
+  - Assets/Scripts/Player/Physics
   m_LastFoldersGridSize: 16
   m_LastProjectPath: C:\Users\alext\UnityProjects\Vecform_test3
   m_LockTracker:
@@ -1629,12 +1627,14 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 42206
+    - m_Data: 42222
     m_LastClickedID:
-      m_Data: 42206
+      m_Data: 42222
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 42074
+    - m_Data: 42210
+    - m_Data: 42216
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1697,7 +1697,7 @@ MonoBehaviour:
     m_SelectedInstanceIDs:
     - m_Data: 41886
     m_LastClickedInstanceID: 41886
-    m_HadKeyboardFocusLastEvent: 0
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 40738
     - m_Data: 38870
@@ -1838,7 +1838,7 @@ MonoBehaviour:
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
   m_LastInspectedObjectInstanceID: -1
-  m_LastVerticalScrollValue: 270
+  m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
   m_LockTracker:
