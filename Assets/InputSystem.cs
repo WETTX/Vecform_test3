@@ -170,7 +170,7 @@ public partial class @InputSystem: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""dcf28024-197b-426e-9ff3-35eb69eaee34"",
+                    ""id"": ""6732895e-b51d-4c47-950a-9e4d2cdb8652"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
