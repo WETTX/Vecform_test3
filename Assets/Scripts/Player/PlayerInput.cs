@@ -1,6 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
+using Movement;
+
 
 public class PlayerInput : MonoBehaviour
 {
@@ -15,6 +15,25 @@ public class PlayerInput : MonoBehaviour
         inp = new InputSystem();
     }
 
+    private void Start()
+    {
+        PlayerLife.Instanse.OnPlayerDeath += Death;
+        PlayerLife.Instanse.OnPlayerRespawn += Respawn;
+
+        PlayerFly.Instance.OnFlyStarted += DisableJump;
+        PlayerFly.Instance.OnFlyCanceled += EnableJump;
+
+    }
+
+    private void OnDestroy()
+    {
+        PlayerLife.Instanse.OnPlayerDeath -= Death;
+        PlayerLife.Instanse.OnPlayerRespawn -= Respawn;
+
+        PlayerFly.Instance.OnFlyStarted += DisableJump;
+        PlayerFly.Instance.OnFlyCanceled += EnableJump;
+    }
+
     private void OnEnable()
     {
         inp.Player.Enable();
@@ -23,5 +42,25 @@ public class PlayerInput : MonoBehaviour
     private void OnDisable()
     {
         inp.Player.Disable();
+    }
+
+    private void Death()
+    {
+        inp.Player.Disable();
+    }
+
+    private void Respawn()
+    {
+        inp.Player.Enable();
+    }
+
+    private void DisableJump()
+    {
+        inp.Player.Jump.Disable();
+    }
+
+    private void EnableJump()
+    {
+        inp.Player.Jump.Enable();
     }
 }

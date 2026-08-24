@@ -56,6 +56,7 @@
     <Compile Include="Assets\Scripts\Player\Physics\PlayerPhysicsGeneral.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerFly.cs" />
     <Compile Include="Assets\InputSystem.cs" />
+    <Compile Include="Assets\Scripts\Player\PlayerLife.cs" />
     <Compile Include="Assets\Scripts\Player\Physics\PlayerPhysicsGround.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerComfortJump.cs" />
     <Compile Include="Assets\Scripts\Player\PlayerDashes.cs" />

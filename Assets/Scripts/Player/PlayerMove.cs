@@ -12,10 +12,14 @@ namespace Movement
     {
         public static PlayerMove Instance { get; private set; }
 
-        [SerializeField] private float _moveSpeed = 33;
-        [SerializeField] private float _jumpScale = 20;
+        [SerializeField] private float _moveSpeed = 400;
+        [SerializeField] private float _jumpScale = 50;
         [SerializeField] private float _canceledJumpMultiplier = 0.3f; // какая часть импульса прыжка остается при досрочном отпускании кнопки прыжка
+        [SerializeField] private Transform _spawnPointPosition;
+        [SerializeField] private float _flySpeedUpMultiplier;
         [SerializeField] private bool _debug;
+
+        private float _currentMoveSpeed = 33;
 
         private void Awake()
         {
@@ -24,14 +28,26 @@ namespace Movement
 
         private void Start()
         {
+            _currentMoveSpeed = _moveSpeed;
+
             // не в onEnable из-за порядка выполнения
             PlayerInput.Instance.inp.Player.Jump.canceled += CancelJump;
+
+            PlayerLife.Instanse.OnPlayerRespawn += Respawn;
+
+            PlayerFly.Instance.OnFlyStarted += FlySpeedUp;
+            PlayerFly.Instance.OnFlyCanceled += SetDefaultSpeed;
         }
 
         private void OnDestroy()
         {
             // не в onDisable из-за порядка выполнения
             PlayerInput.Instance.inp.Player.Jump.canceled -= CancelJump;
+
+            PlayerLife.Instanse.OnPlayerRespawn -= Respawn;
+
+            PlayerFly.Instance.OnFlyStarted -= FlySpeedUp;
+            PlayerFly.Instance.OnFlyCanceled -= SetDefaultSpeed;
         }
 
         private void FixedUpdate()
@@ -70,7 +86,25 @@ namespace Movement
         {
             Vector2 moveVector = PlayerInput.Instance.inp.Player.Move.ReadValue<Vector2>();
 
-            PlayerPhysicsForces.Instance.ApplyForce(moveVector * _moveSpeed, FMode.Force);
+            PlayerPhysicsForces.Instance.ApplyForce(moveVector * _currentMoveSpeed, FMode.Force);
+        }
+
+        private void Respawn() // телепортирует на точку респавна
+        {
+            if (_spawnPointPosition != null)
+            {
+                transform.position = _spawnPointPosition.position;
+            }
+        }
+
+        private void FlySpeedUp() // ускоряет игрока на конкретный множитель
+        {
+            _currentMoveSpeed *= _flySpeedUpMultiplier;
+        }
+
+        private void SetDefaultSpeed() // устанавливает скорость игрока на изначальную
+        {
+            _currentMoveSpeed = _moveSpeed;
         }
     }
 }

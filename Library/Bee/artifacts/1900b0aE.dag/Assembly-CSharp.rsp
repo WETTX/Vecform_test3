@@ -469,6 +469,7 @@
 "Assets/Scripts/Player/PlayerDebug.cs"
 "Assets/Scripts/Player/PlayerFly.cs"
 "Assets/Scripts/Player/PlayerInput.cs"
+"Assets/Scripts/Player/PlayerLife.cs"
 "Assets/Scripts/Player/PlayerMove.cs"
 -langversion:9.0
 /deterministic

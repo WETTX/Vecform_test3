@@ -21,7 +21,7 @@ namespace Physics
     }
 
     /// <summary>
-    /// хранит силы и их методы, применяет силы
+    /// хранит силы и их методы, применяет силы и управляет скоростью
     /// </summary>
     public class PlayerPhysicsForces : MonoBehaviour
     {
@@ -39,6 +39,7 @@ namespace Physics
         private Vector2 _gravityForce; // силы всегда хранятся именно в виде когда УЖЕ УМНОЖЕНО на Time.fixedDeltaTime
         private Vector2 _impulse;
         private Vector2 _jumpImpulse;
+        private bool _isAlive = true;
 
         private Rigidbody2D rb;
 
@@ -51,6 +52,18 @@ namespace Physics
             Instance = this;
 
             rb = GetComponent<Rigidbody2D>();
+        }
+
+        private void Start()
+        {
+            PlayerLife.Instanse.OnPlayerDeath += Death;
+            PlayerLife.Instanse.OnPlayerRespawn += Respawn;
+        }
+
+        private void OnDisable()
+        {
+            PlayerLife.Instanse.OnPlayerDeath -= Death;
+            PlayerLife.Instanse.OnPlayerRespawn -= Respawn;
         }
 
         private void FixedUpdate()
@@ -108,7 +121,10 @@ namespace Physics
         private void UpdatePhysics()
         {
             // применение сил
-            rb.linearVelocity = totalForce * 10; // * 10 чтобы не вводить большие числа
+            if (_isAlive)
+            {
+                rb.linearVelocity = totalForce * 10; // * 10 чтобы не вводить большие числа
+            }
 
             if (_debug)
             {
@@ -120,6 +136,12 @@ namespace Physics
 
             // обнуление чтобы не накапливалось
             ZeroForces();
+        }
+
+        private void ZeroImpulses() // обнуляет все импульсы
+        {
+            _impulse = Vector2.zero;
+            _jumpImpulse = Vector2.zero;
         }
 
         private void DecayImpulses() // затухание импульсов и прыжка
@@ -142,6 +164,21 @@ namespace Physics
         {
             _force = Vector2.zero;
             _gravityForce = Vector2.zero;
+        }
+
+        private void Death()
+        {
+            _isAlive = false;
+
+            ZeroImpulses();
+            ZeroForces();
+
+            rb.linearVelocity = Vector2.zero;
+        }
+
+        private void Respawn()
+        {
+            _isAlive = true;
         }
 
         private void UpdateDebug()
